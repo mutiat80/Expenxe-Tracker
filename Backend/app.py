@@ -11,10 +11,7 @@ from werkzeug.security import (
     check_password_hash
 )
 
-
-
-# 1. FLASK CONFIGURATION
-
+#  FLASK CONFIGURATION
 
 app = Flask(__name__)
 
@@ -23,10 +20,23 @@ app.secret_key = os.environ.get(
     "dev-secret-key-change-before-deployment"
 )
 
-CORS(app, supports_credentials=True)
+app.config.update(
+    SESSION_COOKIE_SECURE=True,
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="None"
+)
 
+CORS(
+    app,
+    resources={
+        r"/api/*": {
+            "origins": "https://expenxe-tracker-fronted.onrender.com"
+        }
+    },
+    supports_credentials=True
+)
 
-# 2. DATABASE SETUP
+#  DATABASE SETUP
 
 
 DATABASE = os.path.join(
@@ -112,7 +122,7 @@ print("DATABASE EXISTS:", os.path.exists(DATABASE))
 
 
 
-# 3. THIS IS EXPENSE CATEGORIES
+#  THIS IS EXPENSE CATEGORIES
 
 
 allowed_categories = [
@@ -134,7 +144,7 @@ allowed_categories = [
 
 
 
-# 4. HOME ROUTES
+#  HOME ROUTES
 
 
 @app.route("/")
@@ -150,7 +160,7 @@ def about():
 
 
 
-# 5. USER REGISTRATION
+#  USER REGISTRATION
 
 
 @app.route("/api/register", methods=["POST"])
@@ -239,7 +249,7 @@ def register_user():
 
 
 
-# 6. USER LOGIN
+#  USER LOGIN
 
 
 @app.route("/api/login", methods=["POST"])
@@ -311,9 +321,9 @@ def login_user():
     finally:
         connection.close()
 
-        # ==========================================
+        
 # GET CURRENT LOGGED-IN USER
-# ==========================================
+
 
 @app.route("/api/me", methods=["GET"])
 def get_current_user():
@@ -348,9 +358,8 @@ def get_current_user():
         connection.close()
 
 
-# ==========================================
-# 7. USER LOGOUT
-# ==========================================
+
+#  USER LOGOUT
 
 @app.route("/api/logout", methods=["POST"])
 def logout_user():
@@ -363,7 +372,7 @@ def logout_user():
 
 
 
-# 8. GET EXPENSES
+#  GET EXPENSES
 
 
 @app.route("/api/expenses", methods=["GET"])
@@ -412,7 +421,7 @@ def get_expenses():
         connection.close()
 
 
-# 9. POST - ADD EXPENSE
+#  POST - ADD EXPENSE
 
 
 @app.route("/api/expenses", methods=["POST"])
@@ -560,7 +569,7 @@ def delete_expense(expense_id):
 
 
 
-# 11. GENERAL EXPENSE SUMMARY
+# GENERAL EXPENSE SUMMARY
 
 
 @app.route("/api/expenses/summary", methods=["GET"])
@@ -616,7 +625,7 @@ def expense_summary():
 
 
 
-# 11. UPDATE EXPENSes
+#  UPDATE EXPENSes
 
 @app.route("/api/expenses/<int:expense_id>", methods=["PUT"])
 def update_expense(expense_id):
@@ -646,9 +655,9 @@ def update_expense(expense_id):
         return jsonify({"message": "Amount must be numeric"}), 400
 
     if amount <= 0:
-        return jsonify({"message": "Amount must be greater than zero"}), 400
+    return jsonify({"message": "Amount must be greater than zero"}), 400
 
-    connection = get_db_connection()
+        connection = get_db_connection()
 
     try:
         cursor = connection.execute("""
