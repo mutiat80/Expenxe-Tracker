@@ -1,15 +1,13 @@
 
-// ==========================================
-// 1. API CONNECTION
-// ==========================================
 
-//const API_URL = "http://127.0.0.1:5000";
+//  API CONNECTION
 
-const API_URL = "http://localhost:5000";
 
-// ==========================================
+
+const API_URL = "https://expenxe-tracker.onrender.com";
+
+ 
 // CUSTOM NOTIFICATION FUNCTION
-// ==========================================
 
 function showCustomAlert(message, type = "success") {
 
@@ -42,9 +40,9 @@ function showCustomAlert(message, type = "success") {
 }
 
 
-// ==========================================
-// 2. CURRENCY SETTINGS
-// ==========================================
+
+//  CURRENCY SETTINGS
+
 
 const currencySelector = document.getElementById("currency");
 const amountLabel = document.querySelector('label[for="amount"]');
@@ -61,9 +59,9 @@ function formatCurrency(amount) {
 }
 
 
-// ==========================================
-// 3. HTML ELEMENTS
-// ==========================================
+
+//  HTML ELEMENTS JAVASCRIPT
+
 
 // Expense form
 const expenseForm = document.getElementById("expense-form");
@@ -101,9 +99,8 @@ const yearlySpendingChartCanvas =
     document.getElementById("yearly-spending-chart");
 
 
-// ==========================================
-// 4. CHART VARIABLES AND EXPENSE STORAGE
-// ==========================================
+
+//  CHART VARIABLES AND EXPENSE STORAGE
 
 let dailyChartInstance = null;
 let categoryChartInstance = null;
@@ -114,9 +111,9 @@ let allExpenses = [];
 let monthInitialized = false;
 
 
-// ==========================================
-// 5. DATE HELPER FUNCTIONS
-// ==========================================
+
+//  DATE HELPER FUNCTIONS
+
 
 // Convert an expense date into YYYY-MM-DD.
 // Using the date portion avoids timezone shifting.
@@ -190,9 +187,8 @@ function initializeSelectedMonth() {
 }
 
 
-// ==========================================
-// 6. CURRENCY SELECTOR
-// ==========================================
+// CURRENCY SELECTOR
+
 
 if (currencySelector) {
     currencySelector.addEventListener("change", function () {
@@ -209,9 +205,9 @@ if (currencySelector) {
 }
 
 
-// ==========================================
-// 7. DISPLAY EXPENSES IN THE TABLE
-// ==========================================
+ ==========================================
+// DISPLAY EXPENSES IN THE TABLE
+==========================================
 
 function displayExpenses(expenses) {
 
@@ -283,9 +279,9 @@ function displayExpenses(expenses) {
 }
 
 
-// ==========================================
+
 // 8. GET EXPENSES FROM FLASK
-// ==========================================
+
 
 // The table can be filtered.
 // Charts always use the complete expense history.
@@ -315,9 +311,9 @@ async function getExpenses(filtered = true) {
     return await response.json();
 }
 
-// ==========================================
+
 // 9. GET GENERAL EXPENSE SUMMARY
-// ==========================================
+
 
 async function getSummary() {
 
@@ -394,9 +390,9 @@ async function getSummary() {
         }
     }
 }
-// ==========================================
-// 10. CALCULATE MONTHLY ANALYTICS
-// ==========================================
+
+//  CALCULATE MONTHLY ANALYTICS
+
 
 // Monthly information is calculated from allExpenses.
 // This means old records are included automatically.
@@ -518,9 +514,9 @@ function getMonthlyAnalytics() {
 }
 
 
-// ==========================================
-// 11. DAILY SPENDING BAR CHART
-// ==========================================
+
+// DAILY SPENDING BAR CHART
+
 
 function createDailyChart(labels, amounts) {
 
@@ -594,9 +590,9 @@ function createDailyChart(labels, amounts) {
 }
 
 
-// ==========================================
-// 12. MONTHLY CATEGORY DOUGHNUT CHART
-// ==========================================
+
+ MONTHLY CATEGORY DOUGHNUT CHART
+
 
 function createMonthlyCategoryChart(categories) {
 
@@ -680,12 +676,9 @@ function createMonthlyCategoryChart(categories) {
 }
 
 
-// ==========================================
-// 13. YEARLY SPENDING BAR CHART
-// ==========================================
 
-// Uses the complete expense history.
-// Displays January to December for the selected year.
+// YEARLY SPENDING BAR CHART
+
 
 function createYearlyChart() {
 
@@ -786,9 +779,8 @@ function createYearlyChart() {
 }
 
 
-// ==========================================
-// 14. ADD A NEW EXPENSE
-// ==========================================
+
+// ADD A NEW EXPENSES
 
 if (expenseForm) {
 
@@ -867,9 +859,8 @@ if (expenseForm) {
 }
 
 
-// ==========================================
-// 15. DELETE AN EXPENSE
-// ==========================================
+
+// DELETE AN EXPENSE
 
 async function deleteExpense(id) {
 
@@ -910,9 +901,9 @@ if (!response.ok) {
 }
 
 
-// ==========================================
-// 16. CATEGORY FILTER
-// ==========================================
+
+//  CATEGORY FILTER
+
 
 if (categoryFilter) {
 
@@ -937,9 +928,9 @@ if (categoryFilter) {
 }
 
 
-// ==========================================
-// 17. MONTH SELECTION
-// ==========================================
+
+//  MONTH SELECTION
+
 
 if (analyticsMonth) {
 
@@ -952,9 +943,9 @@ if (analyticsMonth) {
         createYearlyChart();
     });
 }
-// ==========================================
+
 // DASHBOARD LOADING AND ERROR STATES
-// ==========================================
+
 
 function showLoadingState() {
 
@@ -982,9 +973,8 @@ function showErrorState() {
     }
 }
 
-// ==========================================
-// 18. REFRESH THE ENTIRE DASHBOARD
-// ==========================================
+
+// 18. REFRESH DASHBOARD
 
 async function refreshDashboard() {
 
@@ -1029,13 +1019,11 @@ async function refreshDashboard() {
         alert(error.message);
     }
 }
-// ==========================================
-// 19. START THE APPLICATION
-// ==========================================
 
-// ==========================================
+
+
 // 19. START THE APPLICATION
-// ==========================================
+==========================================
 
 async function startDashboard() {
 
@@ -1078,9 +1066,9 @@ if (welcomeUser) {
 
 startDashboard();
 
-// ==========================================
+
 // PRINT FINANCIAL EXPENSE REPORT
-// ==========================================
+
 
 const printExpensesButton = document.getElementById("print-expenses-btn");
 
@@ -1107,11 +1095,6 @@ if (printExpensesButton) {
     });
 
 }
-
-
-// ==========================================
-// PREPARE ALL CHARTS FOR PRINTING
-// ==========================================
 
 (function () {
 
