@@ -624,8 +624,7 @@ def expense_summary():
         connection.close()
 
 
-
-#  UPDATE EXPENSes
+# UPDATE EXPENSES
 
 @app.route("/api/expenses/<int:expense_id>", methods=["PUT"])
 def update_expense(expense_id):
@@ -635,29 +634,54 @@ def update_expense(expense_id):
             "message": "Please log in first"
         }), 401
 
-    data = request.get_json(silent=True) or {}
+    data = request.get_json(silent=True)
 
-    description = str(data.get("description", "")).strip()
+    if not isinstance(data, dict):
+        return jsonify({
+            "message": "No data received"
+        }), 400
+
+    description = data.get("description")
     category = data.get("category")
 
-    if not description:
-        return jsonify({"message": "Description is required"}), 400
+    # VALIDATE DESCRIPTION
+
+    if not isinstance(description, str) or not description.strip():
+        return jsonify({
+            "message": "Description is required"
+        }), 400
+
+    description = description.strip()
 
     if len(description) > 60:
-        return jsonify({"message": "Description cannot exceed 60 characters"}), 400
+        return jsonify({
+            "message": "Description cannot exceed 60 characters"
+        }), 400
 
-    if not category or category not in allowed_categories:
-        return jsonify({"message": "Invalid category"}), 400
+    # VALIDATE CATEGORY
+
+    if not isinstance(category, str) or category not in allowed_categories:
+        return jsonify({
+            "message": "Invalid category"
+        }), 400
+
+    # VALIDATE AMOUNT
 
     try:
         amount = float(data.get("amount"))
     except (ValueError, TypeError):
-        return jsonify({"message": "Amount must be numeric"}), 400
+        return jsonify({
+            "message": "Amount must be numeric"
+        }), 400
 
-    if amount <= 0:
-        return jsonify({"message": "Amount must be greater than zero"}), 400
+    if not math.isfinite(amount) or amount <= 0:
+        return jsonify({
+            "message": "Amount must be greater than zero"
+        }), 400
 
-        connection = get_db_connection()
+    # CONNECT TO DATABASE
+
+    connection = get_db_connection()
 
     try:
         cursor = connection.execute("""
@@ -688,6 +712,7 @@ def update_expense(expense_id):
 
     finally:
         connection.close()
+
 
 # 12. MONTHLY EXPENSE ANALYTICS
 
