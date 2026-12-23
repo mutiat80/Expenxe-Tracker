@@ -2,12 +2,10 @@
 
 //  API CONNECTION
 
-
-
-const API_URL = "https://expenxe-tracker.onrender.com";
+const API_URL = "https://expenxe-tracker-backend.onrender.com";
 
  
-// CUSTOM NOTIFICATION FUNCTION
+//  NOTIFICATION FUNCTION
 
 function showCustomAlert(message, type = "success") {
 
