@@ -3,7 +3,7 @@
  // 1. API CONNECTION
  // ==========================================
 
-const AUTH_API_URL = "http://localhost:5000";
+const AUTH_API_URL = "https://expenxe-tracker-backend.onrender.com";
 
 
 // ==========================================
