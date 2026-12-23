@@ -393,8 +393,7 @@ async function getSummary() {
 //  CALCULATE MONTHLY ANALYTICS
 
 
-// Monthly information is calculated from allExpenses.
-// This means old records are included automatically.
+
 
 function getMonthlyAnalytics() {
 
@@ -590,7 +589,7 @@ function createDailyChart(labels, amounts) {
 
 
 
- MONTHLY CATEGORY DOUGHNUT CHART
+// MONTHLY CATEGORY DOUGHNUT CHART
 
 
 function createMonthlyCategoryChart(categories) {
@@ -973,7 +972,7 @@ function showErrorState() {
 }
 
 
-// 18. REFRESH DASHBOARD
+//  REFRESH DASHBOARD
 
 async function refreshDashboard() {
 
@@ -1021,8 +1020,8 @@ async function refreshDashboard() {
 
 
 
-// 19. START THE APPLICATION
-==========================================
+//  START THE APPLICATION
+
 
 async function startDashboard() {
 
