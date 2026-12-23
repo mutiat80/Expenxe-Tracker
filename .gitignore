@@ -1,6 +1,7 @@
-project_env/
-venv/
 __pycache__/
 *.pyc
+project_env/
+venv/
 .env
-.vscode/
+*.db
+Backend/app_backup.py

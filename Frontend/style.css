@@ -1,0 +1,1413 @@
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f2ff;
+    color: #211c48;
+    line-height: 1.5;
+}
+
+    /* header */
+
+header {
+    background: linear-gradient(115deg, #321395, #e60bf1 55%, #087cf5);
+    color: white;
+    padding: 18px 3%;
+    min-height: 180px;
+    display: flex;
+    align-items: center;
+    border-radius: 0 0 24px 24px;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 30px rgba(65, 32, 150, 0.22);
+}
+
+.header-content {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-areas: "left brand info";
+    align-items: center;
+    width: 100%;
+    max-width: 1500px;
+    min-height: 110px;
+    margin: 0 auto;
+    gap: 15px;
+}
+
+/* Left logo */
+
+.header-left {
+    grid-area: left;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    transform: translateY(-50px);
+}
+
+.header-left img {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 40%;
+    display: block;
+}
+
+/* center content */
+
+.header-brand {
+    grid-area: brand;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-self: center;
+    text-align: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.wallet-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    font-size: 35px;
+}
+
+.wallet-icon span {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+
+.wallet-icon span:hover {
+    transform: translateY(-6px) scale(1.2);
+}
+
+header h1 {
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 800;
+    color: white;
+    letter-spacing: 1px;
+    margin: 0;
+    transition: transform 0.3s ease;
+}
+
+header h1:hover {
+    transform: scale(1.05);
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+}
+
+header h1 span {
+    color: #ffdb32;
+}
+
+header p {
+    font-size: 16px;
+    color: white;
+    opacity: 0.95;
+    margin-top: 5px;
+}
+
+/* Right logo */
+
+.header-info {
+    grid-area: info;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-self: end;
+    gap: 8px;
+}
+
+.header-info img {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: contain;
+}
+
+/* Both logos */
+
+.header-left img,
+.header-info img {
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.header-left img:hover,
+.header-info img:hover {
+    transform: scale(1.08) translateY(-4px);
+    filter: drop-shadow(0 5px 12px rgba(255, 215, 0, 0.6));
+}
+
+/* LOGOUT BUTTON */
+
+.logout-container {
+    margin-top: 10px;
+    text-align: center;
+}
+
+#logout-btn {
+    background: #ffffff;
+    color: #321395;
+    border: none;
+    padding: 9px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#logout-btn:hover {
+    background: #de28d8;
+    color: #321395;
+    transform: translateY(-2px);
+}
+
+/* LOGOUT BUTTON */
+
+.logout-container {
+    margin-top: 10px;
+    text-align: center;
+}
+
+#logout-btn {
+    background: white;
+    color: #321395;
+    border: none;
+    padding: 9px 20px;
+    border-radius: 20px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#logout-btn:hover {
+    background: rgb(158, 231, 237);
+    color: #321395;
+    transform: translateY(-2px);
+}
+/* this is the main section */
+
+main {
+    width: 100%;
+    max-width: 1500px;
+    margin: auto;
+    padding: 30px 40px;
+}
+
+
+/* dasbord begin here */
+
+#dashboard {
+    margin-bottom: 35px;
+}
+
+#dashboard h2 {
+    display: inline-block;
+    background: linear-gradient(110deg, #7916d9, #1768f5);
+    color: white;
+    padding: 10px 30px;
+    border-radius: 15px 35px 35px 15px;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 15px rgba(104, 69, 217, 0.2);
+}
+
+/* Dashboard cards */
+
+.summary-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.summary-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 190px;
+    padding: 25px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 8px 22px rgba(65, 55, 130, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(65, 55, 130, 0.17);
+}
+
+.summary-card:nth-child(1) {
+    background: linear-gradient(135deg, #10c025, #0846f2);
+    color: #142b70;
+}
+
+.summary-card:nth-child(2) {
+    background: linear-gradient(135deg, #0f6a3c, #e7f8a2);
+    color: #075c37;
+}
+
+.card-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.7);
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.summary-card h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.summary-card p {
+    font-size: 2.2rem;
+    font-weight: 800;
+}
+
+
+/* this is add new expenses scetion */
+
+#new-expenses {
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 35px;
+    border: 1px solid #e6d9ff;
+    box-shadow: 0 7px 22px rgba(90, 55, 160, 0.10);
+}
+
+.expense-heading {
+    background: linear-gradient(110deg, #7016d9, #b315d9, #ed36a5);
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+#new-expenses .expense-heading h2 {
+    color: white;
+    font-size: 1.7rem;
+    margin: 0;
+}
+
+.expense-heading p {
+    color: white;
+    font-size: 1.05rem;
+    font-style: italic;
+    font-weight: 600;
+}
+
+/* Expense form */
+
+#expense-form {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    padding: 30px;
+}
+
+#expense-form > div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+#expense-form label {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #211c48;
+}
+
+#expense-form input,
+#expense-form select {
+    width: 100%;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid #d9d2ed;
+    border-radius: 12px;
+    font-size: 1rem;
+    color: #29243b;
+    background: #faf9ff;
+    outline: none;
+    transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+#expense-form input:focus,
+#expense-form select:focus {
+    border-color: #8538e8;
+    box-shadow: 0 0 0 3px rgba(133, 56, 232, 0.12);
+}
+
+#expense-form button {
+    grid-column: 1 / -1;
+    background: linear-gradient(110deg, #2655fa, #7915d9, #ed278d);
+    color: white;
+    padding: 16px 25px;
+    border: none;
+    border-radius: 13px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#expense-form button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(120, 30, 200, 0.25);
+}
+
+
+/* currency section */
+
+.currency-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.currency-selector select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    cursor: pointer;
+}
+
+
+/* cetegory section */
+.category-total,
+.category-row {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+
+/* filter section */
+
+.expense-filter {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.expense-filter label {
+    margin: 0;
+    padding: 0;
+}
+
+.expense-filter select {
+    margin: 0;
+}
+
+#category-filter {
+    width: 200px;
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    background-color: #ffffff;
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+}
+
+#category:focus,
+#category-filter:focus {
+    border-color: #059997;
+    box-shadow: 0 0 5px rgba(5, 153, 151, 0.2);
+}
+
+label[for="category-filter"] {
+    display: inline-block;
+    margin: 0;
+    font-weight: bold;
+    color: #059997;
+    font-size: 16px;
+}
+
+#category-filter {
+    margin-top: 0;
+}
+
+
+
+
+#view {
+    background: white;
+    padding: 25px;
+    margin: 30px 0;
+    border-radius: 20px;
+    border: 1px solid #e5d9ff;
+    box-shadow: 0 7px 22px rgba(90, 55, 160, 0.10);
+    overflow-x: auto;
+}
+
+#view h2 {
+    color: #ffffff;
+    background: linear-gradient(110deg, #7115d9, #d72da9);
+    display: inline-block;
+    padding: 12px 25px;
+    border-radius: 12px 30px 30px 12px;
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+}
+
+#expense-table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+#expense-table th {
+    background: #eee7ff;
+    color: #351478;
+    padding: 16px;
+    font-size: 15px;
+}
+
+#expense-table td {
+    padding: 16px;
+    border-bottom: 1px solid #eee8fa;
+    color: #29243b;
+    font-size: 14px;
+}
+
+#expense-table tbody tr:nth-child(even) {
+    background: #faf8ff;
+}
+
+#expense-table tbody tr:hover {
+    background: #f0eaff;
+    transition: background 0.3s ease;
+}
+
+
+
+/* delete button */
+
+#expense-table tbody button {
+    background: linear-gradient(135deg, #ff4b5c, #d90429);
+    color: white;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(217, 4, 41, 0.18);
+    transition: all 0.3s ease;
+}
+
+#expense-table tbody button:hover {
+    background: linear-gradient(135deg, #d90429, #a8001f);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(217, 4, 41, 0.3);
+}
+
+#expense-table tbody button:active {
+    transform: scale(0.96);
+}
+
+#expense-table tbody button:focus-visible {
+    outline: 3px solid rgba(217, 4, 41, 0.25);
+    outline-offset: 3px;
+}
+
+/* analaysi section */
+
+#analytics {
+    background: linear-gradient(135deg, #d196cc, #0da493, #2c2cdd);
+    padding: 30px;
+    margin: 30px 0;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(70, 50, 120, 0.12);
+    transition: all 0.4s ease;
+}
+
+#analytics:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 30px rgba(70, 50, 120, 0.2);
+}
+
+#analytics h2 {
+    color: #49318a;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 25px;
+    transition: color 0.3s ease;
+}
+
+#analytics h2:hover {
+    color: hsl(68, 79%, 44%);
+}
+
+
+
+/* media query  */
+
+@media (max-width: 850px) {
+
+    /* Header: keep all three elements in one row */
+
+    header {
+        padding: 20px 15px;
+    }
+
+    .header-content {
+        grid-template-columns: 75px minmax(0, 1fr) 75px;
+        grid-template-areas: "left brand info";
+        gap: 12px;
+    }
+
+    .header-left,
+    .header-info {
+        justify-self: center;
+        align-items: center;
+    }
+
+    .header-left img,
+    .header-info img {
+        width: 75px;
+        height: 75px;
+    }
+
+    .header-brand {
+        width: 100%;
+        justify-self: center;
+    }
+
+    .header-brand h1 {
+        font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+    }
+
+    .wallet-icon {
+        font-size: 28px;
+    }
+
+    .summary-container {
+        grid-template-columns: 1fr;
+    }
+
+    #expense-form {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .expense-heading {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+
+@media (max-width: 600px) {
+
+    /* Header */
+
+    header {
+        width: 100%;
+        min-height: auto;
+        padding: 18px 10px;
+    }
+
+    .header-content {
+        display: grid;
+        grid-template-columns: 55px minmax(0, 1fr) 55px;
+        grid-template-areas: "left brand info";
+        align-items: center;
+        justify-items: center;
+        width: 100%;
+        gap: 6px;
+    }
+
+    .header-left {
+        grid-area: left;
+        justify-self: center;
+    }
+
+    .header-brand {
+        grid-area: brand;
+        width: 100%;
+        min-width: 0;
+        text-align: center;
+        justify-self: center;
+        gap: 5px;
+    }
+
+    .header-info {
+        grid-area: info;
+        justify-self: center;
+        align-items: center;
+        text-align: center;
+        gap: 4px;
+        min-width: 0;
+    }
+
+    .header-left img,
+    .header-info img {
+        width: 50px;
+        height: 50px;
+        display: block;
+    }
+
+    .header-left img {
+        object-fit: cover;
+    }
+
+    .header-info img {
+        object-fit: contain;
+    }
+
+    .header-brand h1 {
+        font-size: 23px;
+        line-height: 1.2;
+        text-align: center;
+        white-space: normal;
+        margin: 4px 0;
+        letter-spacing: 0;
+    }
+
+    .header-brand p {
+        font-size: 11px;
+        line-height: 1.4;
+        text-align: center;
+        max-width: 100%;
+        margin: 3px auto;
+    }
+
+    .wallet-icon {
+        font-size: 20px;
+        gap: 7px;
+    }
+
+    .header-info p {
+        font-size: 9px;
+        text-align: center;
+        line-height: 1.3;
+        margin-top: 3px;
+    }
+
+
+    /* Main content */
+
+    main {
+        padding: 20px 15px;
+    }
+
+
+    /* Dashboard */
+
+    #dashboard h2 {
+        font-size: 1.35rem;
+        padding: 10px 20px;
+    }
+
+    .summary-container {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .summary-card {
+        min-height: 165px;
+    }
+
+    .summary-card p {
+        font-size: 1.9rem;
+    }
+
+
+    /* Add expenses */
+
+    .expense-heading {
+        padding: 18px 12px;
+    }
+
+    #new-expenses .expense-heading h2 {
+        font-size: 1.35rem;
+    }
+
+    .expense-heading p {
+        font-size: 14px;
+    }
+
+    #expense-form {
+        grid-template-columns: 1fr;
+        padding: 20px 15px;
+        gap: 18px;
+    }
+
+    #expense-form button {
+        grid-column: 1;
+    }
+
+
+    /* Expense table */
+
+    #view {
+        padding: 15px;
+    }
+
+    #view h2 {
+        font-size: 1.2rem;
+        padding: 10px 18px;
+    }
+
+    #expense-table th,
+    #expense-table td {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+
+    /* Analytics */
+
+    #analytics {
+        padding: 20px 15px;
+    }
+
+    #analytics h2 {
+        font-size: 1.25rem;
+    }
+
+
+    /* Footer */
+
+    footer {
+        padding: 20px 12px;
+        font-size: 13px;
+    }
+}
+
+
+
+@media (max-width: 380px) {
+
+    header {
+        padding: 15px 6px;
+    }
+
+    .header-content {
+        grid-template-columns: 45px minmax(0, 1fr) 45px;
+        gap: 4px;
+    }
+
+    .header-left img,
+    .header-info img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .header-brand h1 {
+        font-size: 19px;
+    }
+
+    .header-brand p {
+        font-size: 10px;
+    }
+
+    .wallet-icon {
+        font-size: 17px;
+        gap: 5px;
+    }
+
+    .header-info p {
+        font-size: 8px;
+    }
+
+    main {
+        padding: 18px 10px;
+    }
+
+    .summary-card p {
+        font-size: 1.6rem;
+    }
+
+    .summary-card {
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 22px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+    #expense-form {
+        padding: 18px 12px;
+    }
+}
+
+.error-message {
+    color: #e63946;
+    font-size: 12px;
+    display: block;
+    margin-top: 5px;
+}
+/* MONTH SELECTOR */
+.monthly_container{
+   
+    background: linear-gradient(250deg, hsl(173, 48%, 65%), #c53f96);
+    color: black;
+    padding: 20px;
+    border-radius: 10px 20px;
+     box-shadow: 0 8px 25px rgba(70, 50, 120, 0.12);
+    transition: all 0.4s ease;
+}
+
+
+h2{
+    color: rgb(2, 44, 151);
+}
+
+h2:hover{
+    color: #dfd32e;
+}
+
+
+
+
+.month-selector {
+    background: #9f7eb1;
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid #d8c5fa;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.month-selector label {
+    color: #351078;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+#analytics-month {
+    background: hsl(98, 15%, 89%);
+    color: #410ba5;
+    border: 2px solid #8538e8;
+    border-radius: 10px;
+    padding: 12px 15px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#analytics-month:focus {
+    border-color: #bd23c5;
+    box-shadow: 0 0 0 4px rgba(195, 113, 12, 0.12);
+
+}
+
+
+/* =====================================
+ MONTHLY CHART CONTAINERS
+===================================== */
+
+.monthly-chart-container {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    height: 440px;
+    margin: 30px 0;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e6d9ff;
+    border-radius: 18px;
+    box-shadow: 0 7px 22px rgba(90, 55, 160, 0.10);
+}
+
+/* Keep chart canvases within their containers */
+
+.monthly-chart-container canvas {
+    display: block;
+    max-width: 100%;
+}
+
+/* Tablet screens */
+
+@media (max-width: 850px) {
+    .monthly-chart-container {
+        height: 410px;
+        padding: 20px;
+    }
+}
+
+/* Mobile screens */
+
+@media (max-width: 600px) {
+    .monthly-chart-container {
+        height: 390px;
+        padding: 15px;
+        margin: 22px 0;
+    }
+}
+
+/* small  screens */
+
+@media (max-width: 380px) {
+    .monthly-chart-container {
+        height: 360px;
+        padding: 10px;
+    }
+}
+
+
+/* SUCCESS NOTIFICATION */
+
+#success-message {
+    display: none;
+    background: #e6f7ef;
+    color: #168653;
+    border: 1px solid #a8e6c5;
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin: 15px 0;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    animation: slideIn 0.4s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* EMPTY EXPENSE MESSAGE */
+
+#expenses-list td[colspan] {
+    text-align: center;
+    padding: 30px 15px;
+    color: #888;
+    font-size: 14px;
+    font-weight: 500;
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+
+/* =====================================
+   USER REGISTRATION AND LOGIN STYLING
+===================================== */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #079997, #153e50);
+    padding: 30px 15px;
+}
+
+.auth-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 450px;
+    padding: 40px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
+}
+
+.auth-card h1 {
+    text-align: center;
+    color: #153e50;
+    margin-bottom: 10px;
+}
+
+.auth-card > p {
+    text-align: center;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+.auth-card .form-group {
+    margin-bottom: 20px;
+}
+
+.auth-card label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+.auth-card input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.auth-card input:focus {
+    border-color: #079997;
+    box-shadow: 0 0 5px rgba(7, 153, 151, 0.2);
+}
+
+.auth-card button {
+    width: 100%;
+    padding: 14px;
+    background: #079997;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.auth-card button:hover {
+    background: #067876;
+}
+
+.auth-card a {
+    color: #079997;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-card a:hover {
+    text-decoration: underline;
+}
+
+
+.forgot-password {
+    text-align: right;
+    margin-top: -10px;
+    margin-bottom: 15px;
+}
+
+.forgot-password a {
+    color: #6c35d4;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.forgot-password a:hover {
+    text-decoration: underline;
+}
+
+/* mY FINACIAL PRINT OUT */
+
+
+/* ==========================================
+   //COMPLETE FINANCIAL REPORT PRINT STYLING
+========================================== */
+
+.print-only {
+    display: none;
+}
+
+@page {
+    size: A4 landscape;
+    margin: 12mm;
+}
+
+@media print {
+
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    body {
+        background: white !important;
+        color: #111 !important;
+    }
+
+    /* Hide controls, not financial information */
+
+    header,
+    #new-expenses,
+    footer,
+    .expense-filter,
+    #print-expenses-btn,
+    #custom-alert {
+        display: none !important;
+    }
+
+    main {
+        width: 100% !important;
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* Report heading */
+
+    .print-only {
+        display: block !important;
+    }
+
+    .print-report-header {
+        text-align: center;
+        margin-bottom: 20px;
+        color: black !important;
+    }
+
+    /* Dashboard summary */
+
+    #dashboard,
+    #view,
+    #analytics,
+    .monthly_container,
+    #monthly-analytics {
+        display: block !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        transform: none !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+    }
+
+    #dashboard h2,
+    #view h2,
+    #analytics h2,
+    .monthly_container h2 {
+        background: white !important;
+        color: black !important;
+        box-shadow: none !important;
+        padding: 8px 0 !important;
+    }
+
+    .summary-container {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+    }
+
+    .summary-card {
+        background: white !important;
+        color: black !important;
+        border: 1px solid #aaa !important;
+        box-shadow: none !important;
+        min-height: 0 !important;
+        padding: 12px !important;
+    }
+
+    .card-icon {
+        display: none !important;
+    }
+
+    /* Expense records */
+
+    #view {
+        padding: 0 !important;
+        margin: 15px 0 !important;
+        border: none !important;
+    }
+
+    #expense-table {
+        width: 100% !important;
+        min-width: 0 !important;
+        border-collapse: collapse !important;
+    }
+
+    #expense-table thead {
+        display: table-header-group;
+    }
+
+    #expense-table tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+    #expense-table th,
+    #expense-table td {
+        background: white !important;
+        color: black !important;
+        border: 1px solid #999 !important;
+        padding: 8px !important;
+        font-size: 10px !important;
+    }
+
+    #expense-table tbody button {
+        display: none !important;
+    }
+
+    /* General category analytics */
+
+    #analytics {
+        background: white !important;
+        color: black !important;
+        padding: 15px 0 !important;
+        margin: 20px 0 !important;
+    }
+
+    /* Monthly financial summary */
+
+    .monthly_container {
+        background: white !important;
+        color: black !important;
+        padding: 15px 0 !important;
+        margin: 20px 0 !important;
+    }
+
+    .monthly-summary {
+        display: grid !important;
+        grid-template-columns: repeat(3, 1fr) !important;
+        gap: 12px !important;
+    }
+
+    .monthly-card {
+        background: white !important;
+        color: black !important;
+        border: 1px solid #aaa !important;
+        box-shadow: none !important;
+    }
+
+    /* ALL THREE CHARTS */
+
+    .monthly-chart-container {
+        display: block !important;
+        visibility: visible !important;
+        position: relative !important;
+        width: 100% !important;
+        height: 360px !important;
+        margin: 18px 0 !important;
+        padding: 15px !important;
+        background: white !important;
+        border: 1px solid #aaa !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+    }
+
+    .monthly-chart-container h3 {
+        color: black !important;
+        margin-bottom: 12px !important;
+    }
+
+    .monthly-chart-container canvas {
+        display: block !important;
+        visibility: visible !important;
+        max-width: 100% !important;
+    }
+
+}
+
+
+/* =====================================
+   PRINT FINANCIAL REPORT BUTTON
+===================================== */
+
+.expense-filter {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+#print-expenses-btn {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    background: linear-gradient(110deg, #321395, #7915d9, #087cf5);
+    color: white;
+
+    padding: 12px 22px;
+    border: none;
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(65, 32, 150, 0.20);
+    transition: all 0.3s ease;
+}
+
+#print-expenses-btn:hover {
+    background: linear-gradient(110deg, #087cf5, #e60bf1);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(65, 32, 150, 0.28);
+}
+
+#print-expenses-btn:active {
+    transform: scale(0.97);
+}
+
+#print-expenses-btn:focus-visible {
+    outline: 3px solid #ffdb32;
+    outline-offset: 3px;
+}
+
+/* Mobile alignment */
+
+@media (max-width: 600px) {
+
+    #print-expenses-btn {
+        margin-left: auto;
+        padding: 11px 16px;
+        font-size: 12px;
+    }
+
+}
+
+/* Hide print button on printed report */
+
+@media print {
+
+    #print-expenses-btn {
+        display: none !important;
+    }
+
+}
+
+
+
+/* here is footer */
+
+footer {
+    background: linear-gradient(110deg, #24105e, #351078);
+    color: white;
+    padding: 25px;
+    text-align: center;
+    font-size: 15px;
+}
