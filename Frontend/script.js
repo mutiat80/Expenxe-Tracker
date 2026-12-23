@@ -205,9 +205,8 @@ if (currencySelector) {
 }
 
 
- ==========================================
+ 
 // DISPLAY EXPENSES IN THE TABLE
-==========================================
 
 function displayExpenses(expenses) {
 
