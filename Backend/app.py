@@ -655,7 +655,7 @@ def update_expense(expense_id):
         return jsonify({"message": "Amount must be numeric"}), 400
 
     if amount <= 0:
-    return jsonify({"message": "Amount must be greater than zero"}), 400
+        return jsonify({"message": "Amount must be greater than zero"}), 400
 
         connection = get_db_connection()
 
